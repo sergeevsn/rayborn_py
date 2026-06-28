@@ -1,0 +1,35 @@
+grid:
+  nx: 64
+  nz: 32
+  dx: 10.0
+  dz: 10.0
+
+geometry:
+  dt: 0.004
+  nt: 500
+  sources_xz:
+    - [0.0, 0.0]
+    - [150.0, 0.0]
+  receivers_xz:
+    - [0.0, 0.0]
+    - [50.0, 0.0]
+    - [100.0, 0.0]
+    - [150.0, 0.0]
+
+wavelet:
+  type: ricker
+  f0: 12.0
+  length: 0.256
+
+aperture:
+  x_aperture_m: 250.0
+  angle_max_deg: 55.0
+
+inputs:
+  velocity: data/velocity.npy
+  dm: data/dm.npy
+
+outputs:
+  synthetic: out/synthetic_traces.npy
+  synthetic_cube: out/synthetic_cube.npy
+

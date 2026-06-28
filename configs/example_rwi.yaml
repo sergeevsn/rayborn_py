@@ -1,0 +1,46 @@
+grid:
+  nx: 64
+  nz: 32
+  dx: 10.0
+  dz: 10.0
+
+geometry:
+  dt: 0.004
+  nt: 500
+  sources_xz:
+    - [0.0, 0.0]
+    - [150.0, 0.0]
+  receivers_xz:
+    - [0.0, 0.0]
+    - [50.0, 0.0]
+    - [100.0, 0.0]
+    - [150.0, 0.0]
+
+wavelet:
+  type: ricker
+  f0: 12.0
+  length: 0.256
+
+aperture:
+  x_aperture_m: 250.0
+  angle_max_deg: 55.0
+
+rwi:
+  iterations: 5
+  base_step: 0.05
+  grad_sigma: 1.5
+  grad_clip_quantile: 0.995
+  grad_depth_power: 0.5
+  misfit: envelope
+  min_velocity: 1200.0
+  max_velocity: 5000.0
+
+inputs:
+  velocity_init: data/velocity_init.npy
+  dm: data/dm.npy
+  observed: out/synthetic_traces.npy
+
+outputs:
+  velocity_final: out/velocity_final.npy
+  history: out/rwi_history.json
+
